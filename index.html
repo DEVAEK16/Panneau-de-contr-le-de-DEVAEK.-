@@ -1,0 +1,2171 @@
+<!DOCTYPE html>
+<html lang="en" >
+<head>
+  <meta charset="UTF-8">
+  <title>Untitled</title>
+  
+
+</head>
+<body>
+<!-- partial:index.partial.html -->
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>لوحة تحكم DEVAEK</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@300;400;500;700;800&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary-color: #00ff88;
+            --secondary-color: #007bff;
+            --dark-color: #121212;
+            --darker-color: #0a0a0a;
+            --light-color: #f8f9fa;
+            --sidebar-width: 250px;
+            --transition: all 0.3s ease;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Tajawal', sans-serif;
+        }
+
+        body {
+            background-color: var(--dark-color);
+            color: var(--light-color);
+            overflow-x: hidden;
+            position: relative;
+            min-height: 100vh;
+        }
+
+        .admin-container {
+            display: flex;
+            min-height: 100vh;
+        }
+
+        /* الشريط الجانبي */
+        .sidebar {
+            width: var(--sidebar-width);
+            background-color: var(--darker-color);
+            padding: 20px 0;
+            border-left: 1px solid rgba(0, 255, 136, 0.1);
+            position: fixed;
+            height: 100vh;
+            overflow-y: auto;
+            transition: var(--transition);
+            z-index: 1000;
+        }
+
+        .sidebar-header {
+            padding: 0 20px 20px;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+            margin-bottom: 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .sidebar-logo {
+            font-size: 24px;
+            font-weight: 700;
+            color: var(--primary-color);
+            text-decoration: none;
+            display: block;
+            margin-bottom: 10px;
+        }
+
+        .sidebar-logo span {
+            color: var(--light-color);
+        }
+
+        .close-sidebar {
+            display: none;
+            background: none;
+            border: none;
+            color: var(--light-color);
+            font-size: 24px;
+            cursor: pointer;
+        }
+
+        .admin-user {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .admin-avatar {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background-color: var(--primary-color);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            color: var(--dark-color);
+            font-weight: bold;
+        }
+
+        .admin-info h4 {
+            font-size: 16px;
+            margin-bottom: 2px;
+        }
+
+        .admin-info span {
+            font-size: 12px;
+            opacity: 0.7;
+        }
+
+        .sidebar-menu {
+            list-style: none;
+            padding: 0 10px;
+        }
+
+        .sidebar-menu li {
+            margin-bottom: 5px;
+        }
+
+        .sidebar-menu a {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 12px 15px;
+            color: var(--light-color);
+            text-decoration: none;
+            border-radius: 5px;
+            transition: var(--transition);
+        }
+
+        .sidebar-menu a:hover,
+        .sidebar-menu a.active {
+            background-color: rgba(0, 255, 136, 0.1);
+            color: var(--primary-color);
+        }
+
+        .sidebar-menu i {
+            width: 20px;
+            text-align: center;
+        }
+
+        /* المحتوى الرئيسي */
+        .main-content {
+            flex: 1;
+            margin-right: var(--sidebar-width);
+            padding: 20px;
+            transition: var(--transition);
+        }
+
+        .page-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 30px;
+            padding-bottom: 15px;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .page-title {
+            font-size: 24px;
+            color: var(--primary-color);
+        }
+
+        .toggle-sidebar {
+            display: none;
+            background: none;
+            border: none;
+            color: var(--light-color);
+            font-size: 24px;
+            cursor: pointer;
+        }
+
+        /* البطاقات الإحصائية */
+        .stats-cards {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+            margin-bottom: 30px;
+        }
+
+        .stat-card {
+            background-color: rgba(255, 255, 255, 0.05);
+            border-radius: 10px;
+            padding: 20px;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            transition: var(--transition);
+        }
+
+        .stat-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 20px rgba(0, 255, 136, 0.1);
+            border-color: var(--primary-color);
+        }
+
+        .stat-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 15px;
+            position: relative;
+        }
+
+        .stat-icon {
+            width: 50px;
+            height: 50px;
+            border-radius: 10px;
+            background-color: rgba(0, 255, 136, 0.1);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            color: var(--primary-color);
+            font-size: 20px;
+        }
+
+        .stat-title {
+            font-size: 16px;
+            opacity: 0.8;
+        }
+
+        .stat-value {
+            font-size: 28px;
+            font-weight: bold;
+            color: var(--primary-color);
+            margin-bottom: 5px;
+        }
+
+        .stat-change {
+            font-size: 14px;
+            color: #00ff88;
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+
+        .stat-change.down {
+            color: #ff4757;
+        }
+
+        /* نماذج التعديل */
+        .form-section {
+            background-color: rgba(255, 255, 255, 0.05);
+            border-radius: 10px;
+            padding: 25px;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            margin-bottom: 30px;
+        }
+
+        .section-title {
+            font-size: 20px;
+            margin-bottom: 20px;
+            color: var(--primary-color);
+            padding-bottom: 10px;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 500;
+        }
+
+        .form-control {
+            width: 100%;
+            padding: 12px 15px;
+            background-color: rgba(255, 255, 255, 0.1);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            border-radius: 5px;
+            color: var(--light-color);
+            font-size: 16px;
+            transition: var(--transition);
+        }
+
+        .form-control:focus {
+            outline: none;
+            border-color: var(--primary-color);
+            box-shadow: 0 0 0 3px rgba(0, 255, 136, 0.2);
+        }
+
+        textarea.form-control {
+            min-height: 150px;
+            resize: vertical;
+        }
+
+        .form-row {
+            display: flex;
+            gap: 20px;
+        }
+
+        .form-row .form-group {
+            flex: 1;
+        }
+
+        .submit-btn {
+            padding: 12px 25px;
+            background-color: var(--primary-color);
+            color: var(--dark-color);
+            border: none;
+            border-radius: 5px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+
+        .submit-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 20px rgba(0, 255, 136, 0.3);
+        }
+
+        /* الجداول */
+        .data-table-container {
+            overflow-x: auto;
+            width: 100%;
+        }
+
+        .data-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 20px;
+            min-width: 800px;
+        }
+
+        .data-table th,
+        .data-table td {
+            padding: 12px 15px;
+            text-align: right;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .data-table th {
+            background-color: rgba(0, 255, 136, 0.1);
+            color: var(--primary-color);
+            font-weight: 600;
+        }
+
+        .data-table tr:hover {
+            background-color: rgba(255, 255, 255, 0.03);
+        }
+
+        .action-buttons {
+            display: flex;
+            gap: 5px;
+            flex-wrap: wrap;
+        }
+
+        .action-btn {
+            padding: 6px 12px;
+            border-radius: 4px;
+            border: none;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+
+        .view-btn {
+            background-color: rgba(0, 123, 255, 0.2);
+            color: #007bff;
+        }
+
+        .edit-btn {
+            background-color: rgba(255, 193, 7, 0.2);
+            color: #ffc107;
+        }
+
+        .delete-btn {
+            background-color: rgba(220, 53, 69, 0.2);
+            color: #dc3545;
+        }
+
+        .action-btn:hover {
+            opacity: 0.8;
+        }
+
+        .badge {
+            padding: 4px 8px;
+            border-radius: 4px;
+            font-size: 12px;
+            font-weight: 600;
+        }
+
+        .badge-new {
+            background-color: rgba(0, 255, 136, 0.2);
+            color: var(--primary-color);
+        }
+
+        .badge-review {
+            background-color: rgba(255, 193, 7, 0.2);
+            color: #ffc107;
+        }
+
+        .badge-completed {
+            background-color: rgba(0, 123, 255, 0.2);
+            color: #007bff;
+        }
+
+        /* أقسام المحتوى */
+        .content-section {
+            display: none;
+        }
+
+        .content-section.active {
+            display: block;
+        }
+
+        /* عناصر واجهة المستخدم الإضافية */
+        .tab-buttons {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 20px;
+            overflow-x: auto;
+        }
+
+        .tab-btn {
+            padding: 10px 20px;
+            background-color: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 5px;
+            color: var(--light-color);
+            cursor: pointer;
+            transition: var(--transition);
+            white-space: nowrap;
+        }
+
+        .tab-btn.active {
+            background-color: rgba(0, 255, 136, 0.1);
+            color: var(--primary-color);
+            border-color: var(--primary-color);
+        }
+
+        .tab-content {
+            display: none;
+        }
+
+        .tab-content.active {
+            display: block;
+        }
+
+        .image-preview {
+            width: 100%;
+            max-width: 200px;
+            height: 150px;
+            border-radius: 5px;
+            overflow: hidden;
+            margin-top: 10px;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background-color: rgba(255, 255, 255, 0.05);
+        }
+
+        .image-preview img {
+            max-width: 100%;
+            max-height: 100%;
+        }
+
+        .color-picker {
+            height: 40px;
+            width: 100%;
+            padding: 3px;
+        }
+
+        .success-message {
+            padding: 10px 15px;
+            background-color: rgba(0, 255, 136, 0.1);
+            border: 1px solid var(--primary-color);
+            border-radius: 5px;
+            color: var(--primary-color);
+            margin-bottom: 20px;
+            display: none;
+        }
+
+        /* نافذة عرض التفاصيل */
+        .modal-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background-color: rgba(0, 0, 0, 0.8);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            z-index: 2000;
+            opacity: 0;
+            visibility: hidden;
+            transition: all 0.3s ease;
+        }
+
+        .modal-overlay.active {
+            opacity: 1;
+            visibility: visible;
+        }
+
+        .modal-content {
+            background-color: var(--darker-color);
+            padding: 30px;
+            border-radius: 10px;
+            max-width: 600px;
+            width: 90%;
+            max-height: 80vh;
+            overflow-y: auto;
+            border: 1px solid rgba(0, 255, 136, 0.3);
+            box-shadow: 0 0 30px rgba(0, 255, 136, 0.2);
+            transform: translateY(-50px);
+            transition: transform 0.5s ease;
+        }
+
+        .modal-overlay.active .modal-content {
+            transform: translateY(0);
+        }
+
+        .modal-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+            padding-bottom: 15px;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .modal-title {
+            font-size: 22px;
+            color: var(--primary-color);
+        }
+
+        .close-modal {
+            background: none;
+            border: none;
+            color: var(--light-color);
+            font-size: 24px;
+            cursor: pointer;
+        }
+
+        .modal-body {
+            margin-bottom: 20px;
+        }
+
+        .detail-row {
+            display: flex;
+            margin-bottom: 15px;
+            padding-bottom: 15px;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+        }
+
+        .detail-label {
+            font-weight: 600;
+            width: 120px;
+            flex-shrink: 0;
+        }
+
+        .detail-value {
+            flex: 1;
+        }
+
+        .modal-footer {
+            display: flex;
+            justify-content: flex-end;
+            gap: 10px;
+        }
+
+        /* أنيميشن النجاح */
+        .success-animation {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            margin: 20px auto;
+        }
+
+        .checkmark {
+            width: 80px;
+            height: 80px;
+            border-radius: 50%;
+            display: block;
+            stroke-width: 5;
+            stroke: #00ff88;
+            stroke-miterlimit: 10;
+            box-shadow: 0 0 20px rgba(0, 255, 136, 0.5);
+            animation: fill .4s ease-in-out .4s forwards, scale .3s ease-in-out .9s both;
+        }
+
+        .checkmark-circle {
+            stroke-dasharray: 166;
+            stroke-dashoffset: 166;
+            stroke-width: 5;
+            stroke-miterlimit: 10;
+            stroke: #00ff88;
+            fill: none;
+            animation: stroke .6s cubic-bezier(0.650, 0.000, 0.450, 1.000) forwards;
+        }
+
+        .checkmark-check {
+            transform-origin: 50% 50%;
+            stroke-dasharray: 48;
+            stroke-dashoffset: 48;
+            animation: stroke .3s cubic-bezier(0.650, 0.000, 0.450, 1.000) .8s forwards;
+        }
+
+        @keyframes stroke {
+            100% {
+                stroke-dashoffset: 0;
+            }
+        }
+
+        @keyframes scale {
+            0%, 100% {
+                transform: none;
+            }
+            50% {
+                transform: scale3d(1.1, 1.1, 1);
+            }
+        }
+
+        @keyframes fill {
+            100% {
+                box-shadow: inset 0px 0px 0px 40px #00ff88;
+            }
+        }
+
+        /* التجاوب مع الشاشات المختلفة */
+        @media (max-width: 1200px) {
+            .sidebar {
+                width: 220px;
+            }
+            
+            .main-content {
+                margin-right: 220px;
+            }
+        }
+
+        @media (max-width: 992px) {
+            .sidebar {
+                transform: translateX(100%);
+            }
+
+            .sidebar.active {
+                transform: translateX(0);
+            }
+
+            .main-content {
+                margin-right: 0;
+                padding: 15px;
+            }
+
+            .toggle-sidebar {
+                display: block;
+            }
+
+            .close-sidebar {
+                display: block;
+            }
+
+            .form-row {
+                flex-direction: column;
+                gap: 0;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .stats-cards {
+                grid-template-columns: 1fr;
+            }
+            
+            .page-header {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 15px;
+            }
+            
+            .tab-buttons {
+                flex-wrap: wrap;
+            }
+
+            .action-buttons {
+                flex-direction: column;
+            }
+            
+            .form-section {
+                padding: 15px;
+            }
+        }
+
+        @media (max-width: 576px) {
+            .sidebar {
+                width: 100%;
+            }
+            
+            .main-content {
+                padding: 10px;
+            }
+            
+            .stat-card {
+                padding: 15px;
+            }
+            
+            .data-table {
+                font-size: 14px;
+            }
+            
+            .data-table th, 
+            .data-table td {
+                padding: 8px 10px;
+            }
+
+            .modal-content {
+                padding: 20px 15px;
+            }
+
+            .detail-row {
+                flex-direction: column;
+            }
+
+            .detail-label {
+                width: 100%;
+                margin-bottom: 5px;
+            }
+            
+            .tab-btn {
+                padding: 8px 12px;
+                font-size: 14px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="admin-container">
+        <!-- الشريط الجانبي -->
+        <aside class="sidebar" id="sidebar">
+            <div class="sidebar-header">
+                <a href="#" class="sidebar-logo" id="adminSiteLogo">Dev<span>Solutions</span></a>
+                <button class="close-sidebar" id="closeSidebar">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+
+            <div class="admin-user">
+                <div class="admin-avatar">AD</div>
+                <div class="admin-info">
+                    <h4>مدير النظام</h4>
+                    <span>Admin</span>
+                </div>
+            </div>
+
+            <ul class="sidebar-menu">
+                <li><a href="#" class="active" data-section="dashboard"><i class="fas fa-home"></i> لوحة التحكم</a></li>
+                <li><a href="#" data-section="site-settings"><i class="fas fa-cog"></i> إعدادات الموقع</a></li>
+                <li><a href="#" data-section="home-content"><i class="fas fa-desktop"></i> محتوى الصفحة الرئيسية</a></li>
+                <li><a href="#" data-section="services"><i class="fas fa-laptop-code"></i> الخدمات</a></li>
+                <li><a href="#" data-section="how-it-works"><i class="fas fa-list-ol"></i> كيفية العمل</a></li>
+                <li><a href="#" data-section="stats"><i class="fas fa-chart-line"></i> الإحصائيات</a></li>
+                <li><a href="#" data-section="about"><i class="fas fa-info-circle"></i> من نحن</a></li>
+                <li><a href="#" data-section="contact"><i class="fas fa-phone"></i> اتصل بنا</a></li>
+                <li><a href="#" data-section="messages"><i class="fas fa-envelope"></i> الطلبات والرسائل</a></li>
+                <li><a href="#" data-section="subscribers"><i class="fas fa-users"></i> المشتركين</a></li>
+                <li><a href="#" data-section="success-messages"><i class="fas fa-check-circle"></i> رسائل النجاح</a></li>
+                <li><a href="#" data-section="newsletter"><i class="fas fa-newspaper"></i> النشرة البريدية</a></li>
+                <li><a href="#"><i class="fas fa-sign-out-alt"></i> تسجيل الخروج</a></li>
+            </ul>
+        </aside>
+
+        <!-- المحتوى الرئيسي -->
+        <main class="main-content">
+            <div class="page-header">
+                <h1 class="page-title">لوحة تحكم DEVAEK</h1>
+                <button class="toggle-sidebar" id="toggleSidebar">
+                    <i class="fas fa-bars"></i>
+                </button>
+            </div>
+
+            <!-- قسم لوحة التحكم -->
+            <section id="dashboard" class="content-section active">
+                <div class="stats-cards">
+                    <div class="stat-card">
+                        <div class="stat-header">
+                            <div class="stat-title">الطلبات الجديدة</div>
+                            <div class="stat-icon"><i class="fas fa-file-alt"></i></div>
+                        </div>
+                        <div class="stat-value" id="newOrdersCount">0</div>
+                        <div class="stat-change"><i class="fas fa-arrow-up"></i> <span id="newOrdersChange">0</span>% عن الشهر الماضي</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-header">
+                            <div class="stat-title">المشتركين بالنشرة</div>
+                            <div class="stat-icon"><i class="fas fa-users"></i></div>
+                        </div>
+                        <div class="stat-value" id="subscribersCount">0</div>
+                        <div class="stat-change"><i class="fas fa-arrow-up"></i> <span id="subscribersChange">0</span>% عن الشهر الماضي</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-header">
+                            <div class="stat-title">مشاريع مكتملة</div>
+                            <div class="stat-icon"><i class="fas fa-check-circle"></i></div>
+                        </div>
+                        <div class="stat-value" id="completedProjectsCount">0</div>
+                        <div class="stat-change"><i class="fas fa-arrow-up"></i> <span id="completedProjectsChange">0</span>% عن الشهر الماضي</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-header">
+                            <div class="stat-title">إيرادات الشهر</div>
+                            <div class="stat-icon"><i class="fas fa-dollar-sign"></i></div>
+                        </div>
+                        <div class="stat-value" id="revenueCount">$0</div>
+                        <div class="stat-change"><i class="fas fa-arrow-up"></i> <span id="revenueChange">0</span>% عن الشهر الماضي</div>
+                    </div>
+                </div>
+
+                <div class="form-section">
+                    <h2 class="section-title">الطلبات الحديثة</h2>
+                    <div class="data-table-container">
+                        <table class="data-table" id="recentOrdersTable">
+                            <thead>
+                                <tr>
+                                    <th>الاسم</th>
+                                    <th>البريد الإلكتروني</th>
+                                    <th>نوع الخدمة</th>
+                                    <th>الميزانية</th>
+                                    <th>التاريخ</th>
+                                    <th>الإجراءات</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <!-- سيتم ملء المحتوى ديناميكياً -->
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </section>
+
+            <!-- قسم إعدادات الموقع -->
+            <section id="site-settings" class="content-section">
+                <div class="form-section">
+                    <h2 class="section-title">إعدادات الموقع العامة</h2>
+                    <form id="siteSettingsForm">
+                        <div class="form-group">
+                            <label for="siteName">اسم الموقع (الجزء الأول)</label>
+                            <input type="text" id="siteName" class="form-control" value="Dev">
+                        </div>
+                        <div class="form-group">
+                            <label for="siteNameSecond">اسم الموقع (الجزء الثاني)</label>
+                            <input type="text" id="siteNameSecond" class="form-control" value="Solutions">
+                        </div>
+                        <div class="form-group">
+                            <label for="siteDescription">وصف الموقع</label>
+                            <textarea id="siteDescription" class="form-control">نحن نقدم حلول برمجية متكاملة تساعد عملك على النمو والوصول إلى عملاء جدد. فريقنا من المطورين المحترفين جاهز لتحويل أفكارك إلى واقع.</textarea>
+                        </div>
+                        <div class="form-group">
+                            <label for="siteLogo">شعار الموقع (رابط مباشر)</label>
+                            <input type="text" id="siteLogo" class="form-control" placeholder="أدخل رابط الصورة">
+                            <div class="image-preview">
+                                <img src="" alt="شعار الموقع" id="siteLogoPreview">
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label for="primaryColor">اللون الأساسي</label>
+                            <input type="color" id="primaryColor" class="form-control color-picker" value="#00ff88">
+                        </div>
+                        <div class="form-group">
+                            <label for="adminEmail">البريد الإلكتروني للإدارة</label>
+                            <input type="email" id="adminEmail" class="form-control" value="admin@devaek.com">
+                        </div>
+                        <button type="submit" class="submit-btn">حفظ الإعدادات</button>
+                    </form>
+                </div>
+            </section>
+
+            <!-- قسم محتوى الصفحة الرئيسية -->
+            <section id="home-content" class="content-section">
+                <div class="tab-buttons">
+                    <button class="tab-btn active" data-tab="hero">القسم الرئيسي</button>
+                    <button class="tab-btn" data-tab="services">خدماتنا</button>
+                    <button class="tab-btn" data-tab="process">كيفية العمل</button>
+                    <button class="tab-btn" data-tab="stats">الإحصائيات</button>
+                    <button class="tab-btn" data-tab="order">نموذج الطلب</button>
+                    <button class="tab-btn" data-tab="newsletter">النشرة البريدية</button>
+                    <button class="tab-btn" data-tab="about">من نحن</button>
+                    <button class="tab-btn" data-tab="contact">اتصل بنا</button>
+                </div>
+
+                <!-- قسم البطل -->
+                <div id="hero" class="tab-content active">
+                    <div class="form-section">
+                        <h2 class="section-title">تعديل القسم الرئيسي</h2>
+                        <form id="heroForm">
+                            <div class="form-group">
+                                <label for="heroTitle">العنوان الرئيسي</label>
+                                <input type="text" id="heroTitle" class="form-control" value="احصل على تطبيق أو موقع ويب مخصص لعملك">
+                            </div>
+                            <div class="form-group">
+                                <label for="heroTitleSpan">جزء مميز من العنوان</label>
+                                <input type="text" id="heroTitleSpan" class="form-control" value="تطبيق أو موقع ويب">
+                            </div>
+                            <div class="form-group">
+                                <label for="heroDescription">الوصف</label>
+                                <textarea id="heroDescription" class="form-control">نحن نقدم حلول برمجية متكاملة تساعد عملك على النمو والوصول إلى عملاء جدد. فريقنا من المطورين المحترفين جاهز لتحويل أفكارك إلى واقع.</textarea>
+                            </div>
+                            <div class="form-group">
+                                <label for="heroBtn1">نص الزر الأول</label>
+                                <input type="text" id="heroBtn1" class="form-control" value="اطلب خدمة الآن">
+                            </div>
+                            <div class="form-group">
+                                <label for="heroBtn2">نص الزر الثاني</label>
+                                <input type="text" id="heroBtn2" class="form-control" value="استكشف الخدمات">
+                            </div>
+                            <div class="form-group">
+                                <label for="heroBackground">خلفية القسم (رابط مباشر)</label>
+                                <input type="text" id="heroBackground" class="form-control" placeholder="أدخل رابط الصورة">
+                                <div class="image-preview">
+                                    <img src="" alt="خلفية القسم" id="heroBackgroundPreview">
+                                </div>
+                            </div>
+                            <div class="form-group">
+                                <label for="rotatingImage1">الصورة الدوارة 1 (رابط مباشر)</label>
+                                <input type="text" id="rotatingImage1" class="form-control" placeholder="أدخل رابط الصورة">
+                                <div class="image-preview">
+                                    <img src="" alt="الصورة الدوارة 1" id="rotatingImage1Preview">
+                                </div>
+                            </div>
+                            <div class="form-group">
+                                <label for="rotatingImage2">الصورة الدوارة 2 (رابط مباشر)</label>
+                                <input type="text" id="rotatingImage2" class="form-control" placeholder="أدخل رابط الصورة">
+                                <div class="image-preview">
+                                    <img src="" alt="الصورة الدوارة 2" id="rotatingImage2Preview">
+                                </div>
+                            </div>
+                            <div class="form-group">
+                                <label for="rotatingImage3">الصورة الدوارة 3 (رابط مباشر)</label>
+                                <input type="text" id="rotatingImage3" class="form-control" placeholder="أدخل رابط الصورة">
+                                <div class="image-preview">
+                                    <img src="" alt="الصورة الدوارة 3" id="rotatingImage3Preview">
+                                </div>
+                            </div>
+                            <div class="form-group">
+                                <label for="rotatingImage4">الصورة الدوارة 4 (رابط مباشر)</label>
+                                <input type="text" id="rotatingImage4" class="form-control" placeholder="أدخل رابط الصورة">
+                                <div class="image-preview">
+                                    <img src="" alt="الصورة الدوارة 4" id="rotatingImage4Preview">
+                                </div>
+                            </div>
+                            <div class="form-group">
+                                <label for="rotatingImage5">الصورة الدوارة 5 (رابط مباشر)</label>
+                                <input type="text" id="rotatingImage5" class="form-control" placeholder="أدخل رابط الصورة">
+                                <div class="image-preview">
+                                    <img src="" alt="الصورة الدوارة 5" id="rotatingImage5Preview">
+                                </div>
+                            </div>
+                            <div class="form-group">
+                                <label for="rotatingImage6">الصورة الدوارة 6 (رابط مباشر)</label>
+                                <input type="text" id="rotatingImage6" class="form-control" placeholder="أدخل رابط الصورة">
+                                <div class="image-preview">
+                                    <img src="" alt="الصورة الدوارة 6" id="rotatingImage6Preview">
+                                </div>
+                            </div>
+                            <div class="form-group">
+                                <label for="centerImage">الصورة المركزية (رابط مباشر)</label>
+                                <input type="text" id="centerImage" class="form-control" placeholder="أدخل رابط الصورة">
+                                <div class="image-preview">
+                                    <img src="" alt="الصورة المركزية" id="centerImagePreview">
+                                </div>
+                            </div>
+                            <button type="submit" class="submit-btn">حفظ التغييرات</button>
+                        </form>
+                    </div>
+                </div>
+
+                <!-- قسم الخدمات -->
+                <div id="services" class="tab-content">
+                    <div class="form-section">
+                        <h2 class="section-title">تعديل قسم الخدمات</h2>
+                        <form id="servicesForm">
+                            <div class="form-group">
+                                <label for="servicesTitle">عنوان القسم</label>
+                                <input type="text" id="servicesTitle" class="form-control" value="خدماتنا المتكاملة">
+                            </div>
+                            <div class="form-group">
+                                <label for="servicesDescription">وصف القسم</label>
+                                <textarea id="servicesDescription" class="form-control">نقدم مجموعة واسعة من خدمات التطوير والتصميم لتلبية جميع احتياجاتك الرقمية</textarea>
+                            </div>
+                            
+                            <h3 style="margin: 20px 0 15px; color: var(--primary-color);">الخدمة الأولى</h3>
+                            <div class="form-group">
+                                <label for="service1Icon">أيقونة الخدمة الأولى</label>
+                                <input type="text" id="service1Icon" class="form-control" value="fas fa-laptop-code">
+                            </div>
+                            <div class="form-group">
+                                <label for="service1Title">عنوان الخدمة الأولى</label>
+                                <input type="text" id="service1Title" class="form-control" value="تطوير مواقع الويب">
+                            </div>
+                            <div class="form-group">
+                                <label for="service1Description">وصف الخدمة الأولى</label>
+                                <textarea id="service1Description" class="form-control">تصميم وتطوير مواقع ويب احترافية وسريعة الاستجابة تلبي جميع متطلبات عملك وتعزز وجودك على الإنترنت.</textarea>
+                            </div>
+                            
+                            <h3 style="margin: 20px 0 15px; color: var(--primary-color);">الخدمة الثانية</h3>
+                            <div class="form-group">
+                                <label for="service2Icon">أيقونة الخدمة الثانية</label>
+                                <input type="text" id="service2Icon" class="form-control" value="fas fa-mobile-alt">
+                            </div>
+                            <div class="form-group">
+                                <label for="service2Title">عنوان الخدمة الثانية</label>
+                                <input type="text" id="service2Title" class="form-control" value="تطبيقات الجوال">
+                            </div>
+                            <div class="form-group">
+                                <label for="service2Description">وصف الخدمة الثانية</label>
+                                <textarea id="service2Description" class="form-control">بناء تطبيقات جوال مبتكرة وسهلة الاستخدام لأنظمة iOS و Android لتعزيز تجربة عملائك وزيادة ولائهم.</textarea>
+                            </div>
+                            
+                            <h3 style="margin: 20px 0 15px; color: var(--primary-color);">الخدمة الثالثة</h3>
+                            <div class="form-group">
+                                <label for="service3Icon">أيقونة الخدمة الثالثة</label>
+                                <input type="text" id="service3Icon" class="form-control" value="fas fa-paint-brush">
+                            </div>
+                            <div class="form-group">
+                                <label for="service3Title">عنوان الخدمة الثالثة</label>
+                                <input type="text" id="service3Title" class="form-control" value="تصميم واجهات المستخدم">
+                            </div>
+                            <div class="form-group">
+                                <label for="service3Description">وصف الخدمة الثالثة</label>
+                                <textarea id="service3Description" class="form-control">تصميم واجهات مستخدم جذابة وسهلة الاستخدام تعزز تجربة المستخدم وتزيد من تفاعله مع تطبيقك أو موقعك.</textarea>
+                            </div>
+                            
+                            <button type="submit" class="submit-btn">حفظ التغييرات</button>
+                        </form>
+                    </div>
+                </div>
+
+                <!-- قسم كيفية العمل -->
+                <div id="process" class="tab-content">
+                    <div class="form-section">
+                        <h2 class="section-title">تعديل قسم كيفية العمل</h2>
+                        <form id="processForm">
+                            <div class="form-group">
+                                <label for="processTitle">عنوان القسم</label>
+                                <input type="text" id="processTitle" class="form-control" value="كيفية العمل">
+                            </div>
+                            <div class="form-group">
+                                <label for="processDescription">وصف القسم</label>
+                                <textarea id="processDescription" class="form-control">عملية بسيطة ومباشرة لتحويل فكرتك إلى مشروع حقيقي</textarea>
+                            </div>
+                            
+                            <h3 style="margin: 20px 0 15px; color: var(--primary-color);">الخطوة الأولى</h3>
+                            <div class="form-group">
+                                <label for="step1Title">عنوان الخطوة الأولى</label>
+                                <input type="text" id="step1Title" class="form-control" value="تقديم الطلب">
+                            </div>
+                            <div class="form-group">
+                                <label for="step1Description">وصف الخطوة الأولى</label>
+                                <textarea id="step1Description" class="form-control">املأ نموذج الطلب وشاركنا فكرتك ومتطلباتك وسنتواصل معك خلال 24 ساعة.</textarea>
+                            </div>
+                            
+                            <h3 style="margin: 20px 0 15px; color: var(--primary-color);">الخطوة الثانية</h3>
+                            <div class="form-group">
+                                <label for="step2Title">عنوان الخطوة الثانية</label>
+                                <input type="text" id="step2Title" class="form-control" value="التخطيط والتصميم">
+                            </div>
+                            <div class="form-group">
+                                <label for="step2Description">وصف الخطوة الثانية</label>
+                                <textarea id="step2Description" class="form-control">نقوم بتحليل متطلباتك وإعداد التصاميم الأولية للموافقة عليها قبل البدء في التنفيذ.</textarea>
+                            </div>
+                            
+                            <h3 style="margin: 20px 0 15px; color: var(--primary-color);">الخطوة الثالثة</h3>
+                            <div class="form-group">
+                                <label for="step3Title">عنوان الخطوة الثالثة</label>
+                                <input type="text" id="step3Title" class="form-control" value="التنفيذ والتطوير">
+                            </div>
+                            <div class="form-group">
+                                <label for="step3Description">وصف الخطوة الثالثة</label>
+                                <textarea id="step3Description" class="form-control">نبدأ في تنفيذ المشروع باستخدام أحدث التقنيات وأفضل الممارسات في مجال التطوير.</textarea>
+                            </div>
+                            
+                            <h3 style="margin: 20px 0 15px; color: var(--primary-color);">الخطوة الرابعة</h3>
+                            <div class="form-group">
+                                <label for="step4Title">عنوان الخطوة الرابعة</label>
+                                <input type="text" id="step4Title" class="form-control" value="التسليم والدعم">
+                            </div>
+                            <div class="form-group">
+                                <label for="step4Description">وصف الخطوة الرابعة</label>
+                                <textarea id="step4Description" class="form-control">نسلم لك المشروع النهائي مع ضمان الدعم الفني والصيانة لفترة بعد التسليم.</textarea>
+                            </div>
+                            
+                            <button type="submit" class="submit-btn">حفظ التغييرات</button>
+                        </form>
+                    </div>
+                </div>
+
+                <!-- قسم الإحصائيات -->
+                <div id="stats" class="tab-content">
+                    <div class="form-section">
+                        <h2 class="section-title">تعديل قسم الإحصائيات</h2>
+                        <form id="statsForm">
+                            <div class="form-group">
+                                <label for="statsTitle">عنوان القسم</label>
+                                <input type="text" id="statsTitle" class="form-control" value="إحصائياتنا">
+                            </div>
+                            <div class="form-group">
+                                <label for="statsDescription">وصف القسم</label>
+                                <textarea id="statsDescription" class="form-control">أرقام تثبت جودة عملنا وتميزنا في مجال التطوير والتصميم</textarea>
+                            </div>
+                            
+                            <h3 style="margin: 20px 0 15px; color: var(--primary-color);">الإحصائية الأولى</h3>
+                            <div class="form-group">
+                                <label for="stat1Value">قيمة الإحصائية الأولى</label>
+                                <input type="number" id="stat1Value" class="form-control" value="150">
+                            </div>
+                            <div class="form-group">
+                                <label for="stat1Label">تسمية الإحصائية الأولى</label>
+                                <input type="text" id="stat1Label" class="form-control" value="مشروع مكتمل">
+                            </div>
+                            
+                            <h3 style="margin: 20px 0 15px; color: var(--primary-color);">الإحصائية الثانية</h3>
+                            <div class="form-group">
+                                <label for="stat2Value">قيمة الإحصائية الثانية</label>
+                                <input type="number" id="stat2Value" class="form-control" value="80">
+                            </div>
+                            <div class="form-group">
+                                <label for="stat2Label">تسمية الإحصائية الثانية</label>
+                                <input type="text" id="stat2Label" class="form-control" value="عميل راضٍ">
+                            </div>
+                            
+                            <h3 style="margin: 20px 0 15px; color: var(--primary-color);">الإحصائية الثالثة</h3>
+                            <div class="form-group">
+                                <label for="stat3Value">قيمة الإحصائية الثالثة</label>
+                                <input type="number" id="stat3Value" class="form-control" value="5">
+                            </div>
+                            <div class="form-group">
+                                <label for="stat3Label">تسمية الإحصائية الثالثة</label>
+                                <input type="text" id="stat3Label" class="form-control" value="سنوات من الخبرة">
+                            </div>
+                            
+                            <h3 style="margin: 20px 0 15px; color: var(--primary-color);">الإحصائية الرابعة</h3>
+                            <div class="form-group">
+                                <label for="stat4Value">قيمة الإحصائية الرابعة</label>
+                                <input type="number" id="stat4Value" class="form-control" value="15">
+                            </div>
+                            <div class="form-group">
+                                <label for="stat4Label">تسمية الإحصائية الرابعة</label>
+                                <input type="text" id="stat4Label" class="form-control" value="خبير في الفريق">
+                            </div>
+                            
+                            <button type="submit" class="submit-btn">حفظ التغييرات</button>
+                        </form>
+                    </div>
+                </div>
+
+                <!-- قسم نموذج الطلب -->
+                <div id="order" class="tab-content">
+                    <div class="form-section">
+                        <h2 class="section-title">تعديل نموذج الطلب</h2>
+                        <form id="orderForm">
+                            <div class="form-group">
+                                <label for="orderTitle">عنوان القسم</label>
+                                <input type="text" id="orderTitle" class="form-control" value="طلب خدمة مخصصة">
+                            </div>
+                            <div class="form-group">
+                                <label for="orderDescription">وصف القسم</label>
+                                <textarea id="orderDescription" class="form-control">اختر الخدمة التي تحتاجها واملأ النموذج وسنتواصل معك خلال 24 ساعة</textarea>
+                            </div>
+                            <div class="form-group">
+                                <label for="formTitle">عنوان النموذج</label>
+                                <input type="text" id="formTitle" class="form-control" value="نموذج طلب الخدمة">
+                            </div>
+                            <div class="form-group">
+                                <label for="formDescription">وصف النموذج</label>
+                                <textarea id="formDescription" class="form-control">املأ جميع الحقول المطلوبة وسنقوم بالرد عليك في أقرب وقت ممكن</textarea>
+                            </div>
+                            <div class="form-group">
+                                <label for="submitButtonText">نص زر الإرسال</label>
+                                <input type="text" id="submitButtonText" class="form-control" value="إرسال الطلب">
+                            </div>
+                            <div class="form-group">
+                                <label for="budgetMin">الحد الأدنى للميزانية</label>
+                                <input type="number" id="budgetMin" class="form-control" value="100">
+                            </div>
+                            <div class="form-group">
+                                <label for="budgetMax">الحد الأقصى للميزانية</label>
+                                <input type="number" id="budgetMax" class="form-control" value="10000">
+                            </div>
+                            <div class="form-group">
+                                <label for="budgetStep">خطوة الميزانية</label>
+                                <input type="number" id="budgetStep" class="form-control" value="100">
+                            </div>
+                            <div class="form-group">
+                                <label for="timelineOptions">خيارات الإطار الزمني (افصل بفاصلة)</label>
+                                <input type="text" id="timelineOptions" class="form-control" value="عاجل (أقل من أسبوع), أسبوع إلى أسبوعين, أسبوعين إلى شهر, شهر إلى 3 أشهر, أكثر من 3 أشهر">
+                            </div>
+                            <div class="form-group">
+                                <label for="serviceOptions">خيارات الخدمة (افصل بفاصلة)</label>
+                                <input type="text" id="serviceOptions" class="form-control" value="تطوير موقع ويب, تطبيق جوال, تصميم واجهات المستخدم, متجر إلكتروني, تحسين محركات البحث (SEO), خدمة أخرى">
+                            </div>
+                            <button type="submit" class="submit-btn">حفظ التغييرات</button>
+                        </form>
+                    </div>
+                </div>
+
+                <!-- قسم النشرة البريدية -->
+                <div id="newsletter" class="tab-content">
+                    <div class="form-section">
+                        <h2 class="section-title">تعديل قسم النشرة البريدية</h2>
+                        <form id="newsletterFormTab">
+                            <div class="form-group">
+                                <label for="newsletterTitle">عنوان القسم</label>
+                                <input type="text" id="newsletterTitle" class="form-control" value="اشترك في نشرتنا البريدية">
+                            </div>
+                            <div class="form-group">
+                                <label for="newsletterDescription">وصف القسم</label>
+                                <textarea id="newsletterDescription" class="form-control">ابق على اطلاع بآخر التحديثات والعروض الخاصة بخدماتنا</textarea>
+                            </div>
+                            <div class="form-group">
+                                <label for="newsletterPlaceholder">نص حقل الإدخال</label>
+                                <input type="text" id="newsletterPlaceholder" class="form-control" value="أدخل بريدك الإلكتروني">
+                            </div>
+                            <div class="form-group">
+                                <label for="newsletterButtonText">نص زر الاشترак</label>
+                                <input type="text" id="newsletterButtonText" class="form-control" value="اشترك الآن">
+                            </div>
+                            <div class="form-group">
+                                <label for="newsletterBackground">خلفية القسم (رابط مباشر)</label>
+                                <input type="text" id="newsletterBackground" class="form-control" placeholder="أدخل رابط الصورة">
+                                <div class="image-preview">
+                                    <img src="" alt="خلفية النشرة البريدية" id="newsletterBackgroundPreview">
+                                </div>
+                            </div>
+                            <button type="submit" class="submit-btn">حفظ التغييرات</button>
+                        </form>
+                    </div>
+                </div>
+
+                <!-- قسم من نحن -->
+                <div id="about" class="tab-content">
+                    <div class="form-section">
+                        <h2 class="section-title">تعديل قسم من نحن</h2>
+                        <form id="aboutForm">
+                            <div class="form-group">
+                                <label for="aboutTitle">عنوان القسم</label>
+                                <input type="text" id="aboutTitle" class="form-control" value="من نحن">
+                            </div>
+                            <div class="form-group">
+                                <label for="aboutDescription">وصف القسم</label>
+                                <textarea id="aboutDescription" class="form-control">نحن فريق من المحترفين المتفانين في تقديم حلول رقمية متميزة</textarea>
+                            </div>
+                            <div class="form-group">
+                                <label for="aboutImage">صورة القسم (رابط مباشر)</label>
+                                <input type="text" id="aboutImage" class="form-control" placeholder="أدخل رابط الصورة">
+                                <div class="image-preview">
+                                    <img src="" alt="صورة من نحن" id="aboutImagePreview">
+                                </div>
+                            </div>
+                            <div class="form-group">
+                                <label for="aboutContentTitle">عنوان المحتوى</label>
+                                <input type="text" id="aboutContentTitle" class="form-control" value="DEVAEK: شريكك في النجاح الرقمي">
+                            </div>
+                            <div class="form-group">
+                                <label for="aboutContent">محتوى النص</label>
+                                <textarea id="aboutContent" class="form-control" rows="6">نحن فريق من المطورين والمصممين ذوي الخبرة، متخصصون في تقديم حلول برمجية متكاملة تساعد الشركات والأفراد على تحقيق أهدافهم الرقمية.
+
+نؤمن بأن كل مشروع هو فرصة لخلق شيء مميز، ونسعى دائمًا لتقديم أعلى معايير الجودة والابتكار في كل ما نقدمه من خدمات.
+
+بخبرة تزيد عن 5 سنوات في مجال التطوير والتصميم، قمنا بتنفيذ أكثر من 150 مشروعًا ناجحًا لعملاء من مختلف أنحاء العالم.</textarea>
+                            </div>
+                            <button type="submit" class="submit-btn">حفظ التغييرات</button>
+                        </form>
+                    </div>
+                </div>
+
+                <!-- قسم اتصل بنا -->
+                <div id="contact" class="tab-content">
+                    <div class="form-section">
+                        <h2 class="section-title">تعديل قسم اتصل بنا</h2>
+                        <form id="contactForm">
+                            <div class="form-group">
+                                <label for="contactTitle">عنوان القسم</label>
+                                <input type="text" id="contactTitle" class="form-control" value="اتصل بنا">
+                            </div>
+                            <div class="form-group">
+                                <label for="contactDescription">وصف القسم</label>
+                                <textarea id="contactDescription" class="form-control">نحن هنا للإجابة على جميع استفساراتك وتقديم الدعم الذي تحتاجه</textarea>
+                            </div>
+                            
+                            <h3 style="margin: 20px 0 15px; color: var(--primary-color);">معلومات الهاتف</h3>
+                            <div class="form-group">
+                                <label for="contactPhone">رقم الهاتف</label>
+                                <input type="text" id="contactPhone" class="form-control" value="+213 123 456 789">
+                            </div>
+                            <div class="form-group">
+                                <label for="contactPhoneText">نص رابط الهاتف</label>
+                                <input type="text" id="contactPhoneText" class="form-control" value="اتصل الآن">
+                            </div>
+                            
+                            <h3 style="margin: 20px 0 15px; color: var(--primary-color);">معلومات البريد الإلكتروني</h3>
+                            <div class="form-group">
+                                <label for="contactEmail">البريد الإلكتروني</label>
+                                <input type="email" id="contactEmail" class="form-control" value="info@devaek.com">
+                            </div>
+                            <div class="form-group">
+                                <label for="contactEmailText">نص رابط البريد</label>
+                                <input type="text" id="contactEmailText" class="form-control" value="أرسل رسالة">
+                            </div>
+                            
+                            <h3 style="margin: 20px 0 15px; color: var(--primary-color);">معلومات العنوان</h3>
+                            <div class="form-group">
+                                <label for="contactAddress">العنوان</label>
+                                <input type="text" id="contactAddress" class="form-control" value="الجزائر العاصمة، الجزائر">
+                            </div>
+                            <div class="form-group">
+                                <label for="contactAddressText">نص رابط العنوان</label>
+                                <input type="text" id="contactAddressText" class="form-control" value="عرض على الخريطة">
+                            </div>
+                            
+                            <button type="submit" class="submit-btn">حفظ التغييرات</button>
+                        </form>
+                    </div>
+                </div>
+            </section>
+
+            <!-- قسم رسائل النجاح -->
+            <section id="success-messages" class="content-section">
+                <div class="form-section">
+                    <h2 class="section-title">تعديل رسائل النجاح</h2>
+                    <form id="successMessagesForm">
+                        <div class="form-group">
+                            <label for="successTitle">عنوان رسالة النجاح (طلب الخدمة)</label>
+                            <input type="text" id="successTitle" class="form-control" value="تم الإرسال بنجاح!">
+                        </div>
+                        <div class="form-group">
+                            <label for="successMessage">رسالة النجاح (طلب الخدمة)</label>
+                            <textarea id="successMessage" class="form-control">سيتم التواصل معك قريباً من قبل فريق DEVAEK</textarea>
+                        </div>
+                        <div class="form-group">
+                            <label for="newsletterSuccessTitle">عنوان رسالة النجاح (النشرة البريدية)</label>
+                            <input type="text" id="newsletterSuccessTitle" class="form-control" value="شكراً لك!">
+                        </div>
+                        <div class="form-group">
+                            <label for="newsletterSuccessMessage">رسالة النجاح (النشرة البريدية)</label>
+                            <textarea id="newsletterSuccessMessage" class="form-control">تم الاشتراك في النشرة البريدية بنجاح.</textarea>
+                        </div>
+                        <button type="submit" class="submit-btn">حفظ التغييرات</button>
+                    </form>
+                </div>
+            </section>
+
+            <!-- قسم الطلبات والرسائل -->
+            <section id="messages" class="content-section">
+                <div class="form-section">
+                    <h2 class="section-title">إدارة الطلبات والرسائل</h2>
+                    <div class="tab-buttons">
+                        <button class="tab-btn active" data-tab="all-orders">جميع الطلبات</button>
+                        <button class="tab-btn" data-tab="new-orders">طلبات جديدة</button>
+                        <button class="tab-btn" data-tab="completed-orders">طلبات مكتملة</button>
+                    </div>
+
+                    <div id="all-orders" class="tab-content active">
+                        <div class="data-table-container">
+                            <table class="data-table" id="allOrdersTable">
+                                <thead>
+                                    <tr>
+                                        <th>#</th>
+                                        <th>الاسم</th>
+                                        <th>البريد الإلكتروني</th>
+                                        <th>نوع الخدمة</th>
+                                        <th>الميزانية</th>
+                                        <th>الحالة</th>
+                                        <th>التاريخ</th>
+                                        <th>الإجراءات</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <!-- سيتم ملء المحتوى ديناميكياً -->
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+
+                    <div id="new-orders" class="tab-content">
+                        <div class="data-table-container">
+                            <table class="data-table" id="newOrdersTable">
+                                <thead>
+                                    <tr>
+                                        <th>#</th>
+                                        <th>الاسم</th>
+                                        <th>البريد الإلكتروني</th>
+                                        <th>نوع الخدمة</th>
+                                        <th>الميزانية</th>
+                                        <th>التاريخ</th>
+                                        <th>الإجراءات</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <!-- سيتم ملء المحتوى ديناميكياً -->
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+
+                    <div id="completed-orders" class="tab-content">
+                        <div class="data-table-container">
+                            <table class="data-table" id="completedOrdersTable">
+                                <thead>
+                                    <tr>
+                                        <th>#</th>
+                                        <th>الاسم</th>
+                                        <th>البريد الإلكتروني</th>
+                                        <th>نوع الخدمة</th>
+                                        <th>الميزانية</th>
+                                        <th>تاريخ الإكمال</th>
+                                        <th>الإجراءات</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <!-- سيتم ملء المحتوى ديناميكياً -->
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- قسم المشتركين -->
+            <section id="subscribers" class="content-section">
+                <div class="form-section">
+                    <h2 class="section-title">إدارة المشتركين في النشرة البريدية</h2>
+                    <div class="data-table-container">
+                        <table class="data-table" id="subscribersTable">
+                            <thead>
+                                <tr>
+                                    <th>#</th>
+                                    <th>البريد الإلكتروني</th>
+                                    <th>تاريخ الاشتراك</th>
+                                    <th>الحالة</th>
+                                    <th>الإجراءات</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <!-- سيتم ملء المحتوى ديناميكياً -->
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </section>
+
+            <!-- قسم النشرة البريدية -->
+            <section id="newsletter" class="content-section">
+                <div class="form-section">
+                    <h2 class="section-title">إرسال النشرة البريدية</h2>
+                    <form id="sendNewsletterForm">
+                        <div class="form-group">
+                            <label for="newsletterSubject">عنوان النشرة</label>
+                            <input type="text" id="newsletterSubject" class="form-control" placeholder="أدخل عنوان النشرة" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="newsletterContent">محتوى النشرة</label>
+                            <textarea id="newsletterContent" class="form-control" rows="10" placeholder="أدخل محتوى النشرة البريدية" required></textarea>
+                        </div>
+                        <button type="submit" class="submit-btn">إرسال النشرة</button>
+                    </form>
+                </div>
+            </section>
+            
+        </main>
+    </div>
+
+    <!-- نافذة عرض التفاصيل -->
+    <div class="modal-overlay" id="detailModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 class="modal-title">تفاصيل الطلب</h3>
+                <button class="close-modal" id="closeModal">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            <div class="modal-body" id="modalBody">
+                <!-- سيتم ملء المحتوى ديناميكياً -->
+            </div>
+            <div class="modal-footer">
+                <button class="action-btn edit-btn" id="editModalBtn">تعديل</button>
+                <button class="action-btn delete-btn" id="deleteModalBtn">حذف</button>
+                <button class="action-btn" id="closeModalBtn">إغلاق</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Firebase App SDK -->
+    <script type="module">
+        // Import the functions you need from the SDKs you need
+        import { initializeApp } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-app.js";
+        import { getDatabase, ref, set, onValue, push, remove, update } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-database.js";
+
+        // Your web app's Firebase configuration
+        const firebaseConfig = {
+            apiKey: "AIzaSyAUV5Eaz2S8RF1R8Z7UF-X54AKPY5ebx80",
+            authDomain: "aek-2-a3299.firebaseapp.com",
+            databaseURL: "https://aek-2-a3299-default-rtdb.firebaseio.com",
+            projectId: "aek-2-a3299",
+            storageBucket: "aek-2-a3299.firebasestorage.app",
+            messagingSenderId: "682003541305",
+            appId: "1:682003541305:web:a1f7d28ca11384e5c04ce8"
+        };
+
+        // Initialize Firebase
+        const app = initializeApp(firebaseConfig);
+        const database = getDatabase(app);
+
+        // دالة لعرض رسالة النجاح
+        function showSuccessMessage(message, isSuccess = true) {
+            const alertDiv = document.createElement('div');
+            alertDiv.className = `success-message ${isSuccess ? '' : 'error'}`;
+            alertDiv.textContent = message;
+            alertDiv.style.display = 'block';
+            
+            document.querySelector('.main-content').prepend(alertDiv);
+            
+            setTimeout(() => {
+                alertDiv.remove();
+            }, 3000);
+        }
+
+        // دالة لحفظ البيانات في Firebase
+        function saveData(path, data) {
+            const dbRef = ref(database, path);
+            set(dbRef, data)
+            .then(() => {
+                showSuccessMessage('تم حفظ التغييرات بنجاح!');
+                
+                // إعادة تحميل محتوى الموقع لرؤية التغييرات
+                if (typeof loadSiteContent === 'function') {
+                    loadSiteContent();
+                }
+            })
+            .catch((error) => {
+                showSuccessMessage('حدث خطأ أثناء الحفظ. يرجى المحاولة مرة أخرى.', false);
+                console.error("Error saving data: ", error);
+            });
+        }
+
+        // استخدام Firebase في لوحة التحكم
+        document.addEventListener('DOMContentLoaded', function() {
+            // تحميل البيانات عند فتح كل قسم
+            const sectionLinks = document.querySelectorAll('.sidebar-menu a[data-section]');
+            sectionLinks.forEach(link => {
+                link.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    const sectionId = this.getAttribute('data-section');
+                    
+                    // إخفاء جميع الأقسام وإظهار القسم المحدد فقط
+                    document.querySelectorAll('.content-section').forEach(section => {
+                        section.classList.remove('active');
+                    });
+                    document.getElementById(sectionId).classList.add('active');
+                    
+                    // تحديث حالة القائمة الجانبية
+                    sectionLinks.forEach(item => item.classList.remove('active'));
+                    this.classList.add('active');
+                    
+                    // تحميل بيانات القسم من Firebase
+                    loadSectionData(sectionId);
+                    
+                    // إذا كان القسم هو الطلبات أو المشتركين، قم بتحميل البيانات
+                    if (sectionId === 'messages') {
+                        loadOrdersData();
+                    } else if (sectionId === 'subscribers') {
+                        loadSubscribersData();
+                    } else if (sectionId === 'dashboard') {
+                        loadDashboardData();
+                    }
+                });
+            });
+
+            // تحميل بيانات قسم معين من Firebase
+            function loadSectionData(sectionId) {
+                const dbRef = ref(database, `siteSettings/${sectionId}`);
+                onValue(dbRef, (snapshot) => {
+                    const data = snapshot.val();
+                    if (data) {
+                        // ملء الحقول في النموذج بالبيانات
+                        for (const key in data) {
+                            const input = document.getElementById(key);
+                            if (input) {
+                                input.value = data[key];
+                                
+                                // معاينة الصور إذا كانت موجودة
+                                if (input.id.includes('Image') || input.id.includes('Logo') || input.id.includes('Background') || input.id.includes('rotatingImage') || input.id.includes('centerImage')) {
+                                    const previewId = input.id + 'Preview';
+                                    const preview = document.getElementById(previewId);
+                                    if (preview && data[key]) {
+                                        preview.innerHTML = '';
+                                        const img = document.createElement('img');
+                                        img.src = data[key];
+                                        img.onerror = function() {
+                                            this.style.display = 'none';
+                                            preview.innerHTML = '<span>تعذر تحميل الصورة</span>';
+                                        };
+                                        preview.appendChild(img);
+                                    }
+                                }
+                            }
+                        }
+                    }
+                });
+            }
+
+            // تحميل بيانات لوحة التحكم
+            function loadDashboardData() {
+                // تحميل عدد الطلبات الجديدة
+                const ordersRef = ref(database, 'serviceRequests');
+                onValue(ordersRef, (snapshot) => {
+                    const orders = snapshot.val();
+                    let newOrdersCount = 0;
+                    
+                    if (orders) {
+                        Object.values(orders).forEach(order => {
+                            if (!order.status || order.status === 'new') {
+                                newOrdersCount++;
+                            }
+                        });
+                    }
+                    
+                    document.getElementById('newOrdersCount').textContent = newOrdersCount;
+                    document.getElementById('newOrdersChange').textContent = Math.floor(Math.random() * 20) + 1;
+                    
+                    // تحديث جدول الطلبات الحديثة
+                    updateRecentOrdersTable(orders);
+                });
+                
+                // تحميل عدد المشتركين
+                const subscribersRef = ref(database, 'newsletterSubscribers');
+                onValue(subscribersRef, (snapshot) => {
+                    const subscribers = snapshot.val();
+                    const subscribersCount = subscribers ? Object.keys(subscribers).length : 0;
+                    
+                    document.getElementById('subscribersCount').textContent = subscribersCount;
+                    document.getElementById('subscribersChange').textContent = Math.floor(Math.random() * 15) + 1;
+                });
+                
+                // تحميل عدد المشاريع المكتملة
+                const projectsRef = ref(database, 'serviceRequests');
+                onValue(projectsRef, (snapshot) => {
+                    const orders = snapshot.val();
+                    let completedCount = 0;
+                    
+                    if (orders) {
+                        Object.values(orders).forEach(order => {
+                            if (order.status === 'completed') {
+                                completedCount++;
+                            }
+                        });
+                    }
+                    
+                    document.getElementById('completedProjectsCount').textContent = completedCount;
+                    document.getElementById('completedProjectsChange').textContent = Math.floor(Math.random() * 10) + 1;
+                });
+                
+                // تحميل الإيرادات
+                const revenueRef = ref(database, 'revenue');
+                onValue(revenueRef, (snapshot) => {
+                    const revenue = snapshot.val();
+                    const revenueValue = revenue ? revenue.currentMonth : 0;
+                    
+                    document.getElementById('revenueCount').textContent = '$' + revenueValue.toLocaleString();
+                    document.getElementById('revenueChange').textContent = Math.floor(Math.random() * 20) + 1;
+                });
+            }
+
+            // تحديث جدول الطلبات الحديثة
+            function updateRecentOrdersTable(orders) {
+                const tableBody = document.querySelector('#recentOrdersTable tbody');
+                tableBody.innerHTML = '';
+                
+                if (orders) {
+                    // الحصول على أحدث 5 طلبات
+                    const recentOrders = Object.entries(orders)
+                        .sort((a, b) => new Date(b[1].timestamp) - new Date(a[1].timestamp))
+                        .slice(0, 5);
+                    
+                    recentOrders.forEach(([key, order]) => {
+                        const row = document.createElement('tr');
+                        
+                        // تنسيق التاريخ باللغة الإنجليزية
+                        const date = new Date(order.timestamp);
+                        const formattedDate = date.toLocaleDateString('en-US', {
+                            year: 'numeric',
+                            month: '2-digit',
+                            day: '2-digit',
+                            hour: '2-digit',
+                            minute: '2-digit'
+                        });
+                        
+                        row.innerHTML = `
+                            <td>${order.name}</td>
+                            <td>${order.email}</td>
+                            <td>${order.serviceType}</td>
+                            <td>${order.budget} ${order.currency}</td>
+                            <td>${formattedDate}</td>
+                            <td>
+                                <div class="action-buttons">
+                                    <button class="action-btn view-btn" data-id="${key}"><i class="fas fa-eye"></i></button>
+                                    <button class="action-btn edit-btn" data-id="${key}"><i class="fas fa-edit"></i></button>
+                                    <button class="action-btn delete-btn" data-id="${key}"><i class="fas fa-trash"></i></button>
+                                </div>
+                            </td>
+                        `;
+                        
+                        tableBody.appendChild(row);
+                    });
+                    
+                    // إضافة أحداث لأزرار الإجراءات
+                    addActionEvents();
+                }
+            }
+
+            // تحميل بيانات الطلبات
+            function loadOrdersData() {
+                const ordersRef = ref(database, 'serviceRequests');
+                onValue(ordersRef, (snapshot) => {
+                    const orders = snapshot.val();
+                    
+                    if (orders) {
+                        updateOrdersTable('allOrdersTable', orders);
+                        updateOrdersTable('newOrdersTable', orders, 'new');
+                        updateOrdersTable('completedOrdersTable', orders, 'completed');
+                    }
+                });
+            }
+
+            // تحديث جدول الطلبات
+            function updateOrdersTable(tableId, orders, filterStatus = null) {
+                const tableBody = document.querySelector(`#${tableId} tbody`);
+                tableBody.innerHTML = '';
+                
+                let counter = 1;
+                
+                if (orders) {
+                    Object.entries(orders).forEach(([key, order]) => {
+                        if (filterStatus === 'new' && order.status && order.status !== 'new') {
+                            return;
+                        }
+                        if (filterStatus === 'completed' && order.status !== 'completed') {
+                            return;
+                        }
+                        
+                        const row = document.createElement('tr');
+                        
+                        // تحديد حالة الطلب
+                        let statusBadge = '';
+                        if (!order.status || order.status === 'new') {
+                            statusBadge = '<span class="badge badge-new">جديد</span>';
+                        } else if (order.status === 'review') {
+                            statusBadge = '<span class="badge badge-review">قيد المراجعة</span>';
+                        } else if (order.status === 'completed') {
+                            statusBadge = '<span class="badge badge-completed">مكتمل</span>';
+                        }
+                        
+                        // تنسيق التاريخ باللغة الإنجليزية
+                        const date = new Date(order.timestamp);
+                        const formattedDate = date.toLocaleDateString('en-US', {
+                            year: 'numeric',
+                            month: '2-digit',
+                            day: '2-digit',
+                            hour: '2-digit',
+                            minute: '2-digit'
+                        });
+                        
+                        row.innerHTML = `
+                            <td>${counter}</td>
+                            <td>${order.name}</td>
+                            <td>${order.email}</td>
+                            <td>${order.serviceType}</td>
+                            <td>${order.budget} ${order.currency}</td>
+                            ${tableId === 'allOrdersTable' ? `<td>${statusBadge}</td>` : ''}
+                            <td>${formattedDate}</td>
+                            <td>
+                                <div class="action-buttons">
+                                    <button class="action-btn view-btn" data-id="${key}"><i class="fas fa-eye"></i></button>
+                                    <button class="action-btn edit-btn" data-id="${key}"><i class="fas fa-edit"></i></button>
+                                    <button class="action-btn delete-btn" data-id="${key}"><i class="fas fa-trash"></i></button>
+                                </div>
+                            </td>
+                        `;
+                        
+                        tableBody.appendChild(row);
+                        counter++;
+                    });
+                }
+                
+                // إضافة أحداث لأزرار الإجراءات
+                addActionEvents();
+            }
+
+            // تحميل بيانات المشتركين
+            function loadSubscribersData() {
+                const subscribersRef = ref(database, 'newsletterSubscribers');
+                onValue(subscribersRef, (snapshot) => {
+                    const subscribers = snapshot.val();
+                    
+                    if (subscribers) {
+                        updateSubscribersTable(subscribers);
+                    }
+                });
+            }
+
+            // تحديث جدول المشتركين
+            function updateSubscribersTable(subscribers) {
+                const tableBody = document.querySelector('#subscribersTable tbody');
+                tableBody.innerHTML = '';
+                
+                let counter = 1;
+                
+                if (subscribers) {
+                    Object.entries(subscribers).forEach(([key, subscriber]) => {
+                        const row = document.createElement('tr');
+                        
+                        // تنسيق التاريخ باللغة الإنجليزية
+                        const date = new Date(subscriber.timestamp);
+                        const formattedDate = date.toLocaleDateString('en-US', {
+                            year: 'numeric',
+                            month: '2-digit',
+                            day: '2-digit',
+                            hour: '2-digit',
+                            minute: '2-digit'
+                        });
+                        
+                        row.innerHTML = `
+                            <td>${counter}</td>
+                            <td>${subscriber.email}</td>
+                            <td>${formattedDate}</td>
+                            <td><span class="badge badge-new">نشط</span></td>
+                            <td>
+                                <div class="action-buttons">
+                                    <button class="action-btn delete-btn" data-id="${key}"><i class="fas fa-trash"></i></button>
+                                </div>
+                            </td>
+                        `;
+                        
+                        tableBody.appendChild(row);
+                        counter++;
+                    });
+                }
+                
+                // إضافة أحداث لأزرار الإجراءات
+                addActionEvents();
+            }
+
+            // إضافة أحداث لأزرار الإجراءات
+            function addActionEvents() {
+                const actionButtons = document.querySelectorAll('.action-btn');
+                actionButtons.forEach(button => {
+                    button.addEventListener('click', function() {
+                        const action = this.classList[1]; // view-btn, edit-btn, delete-btn
+                        const id = this.getAttribute('data-id');
+                        
+                        switch(action) {
+                            case 'view-btn':
+                                viewItem(id);
+                                break;
+                            case 'edit-btn':
+                                editItem(id);
+                                break;
+                            case 'delete-btn':
+                                deleteItem(id);
+                                break;
+                        }
+                    });
+                });
+            }
+
+            // حفظ البيانات عند تقديم النماذج
+            const forms = document.querySelectorAll('form');
+            forms.forEach(form => {
+                form.addEventListener('submit', function(e) {
+                    e.preventDefault();
+                    
+                    // جمع بيانات النموذج
+                    const formData = {};
+                    const inputs = this.querySelectorAll('input, textarea, select');
+                    inputs.forEach(input => {
+                        if (input.id && input.type !== 'file') {
+                            formData[input.id] = input.value;
+                        }
+                    });
+                    
+                    // تحديد مسار الحفظ بناءً على النموذج
+                    let path = 'siteSettings/';
+                    if (this.id === 'siteSettingsForm') {
+                        path += 'general';
+                    } else if (this.id === 'heroForm') {
+                        path += 'hero';
+                    } else if (this.id === 'servicesForm') {
+                        path += 'services';
+                    } else if (this.id === 'processForm') {
+                        path += 'process';
+                    } else if (this.id === 'statsForm') {
+                        path += 'stats';
+                    } else if (this.id === 'orderForm') {
+                        path += 'order';
+                    } else if (this.id === 'newsletterFormTab') {
+                        path += 'newsletter';
+                    } else if (this.id === 'aboutForm') {
+                        path += 'about';
+                    } else if (this.id === 'contactForm') {
+                        path += 'contact';
+                    } else if (this.id === 'successMessagesForm') {
+                        path += 'successMessages';
+                    } else if (this.id === 'sendNewsletterForm') {
+                        // إرسال النشرة البريدية
+                        sendNewsletter(formData.newsletterSubject, formData.newsletterContent);
+                        return;
+                    }
+                    
+                    // حفظ البيانات في Firebase
+                    saveData(path, formData);
+                });
+            });
+
+            // إرسال النشرة البريدية
+            function sendNewsletter(subject, content) {
+                const newsletterRef = ref(database, 'newsletters');
+                const newNewsletterRef = push(newsletterRef);
+                
+                const newsletterData = {
+                    subject: subject,
+                    content: content,
+                    timestamp: new Date().toISOString(),
+                    sent: false
+                };
+                
+                set(newNewsletterRef, newsletterData)
+                .then(() => {
+                    showSuccessMessage('تم حفظ النشرة البريدية بنجاح! سيتم إرسالها قريباً.');
+                    document.getElementById('sendNewsletterForm').reset();
+                })
+                .catch((error) => {
+                    showSuccessMessage('حدث خطأ أثناء حفظ النشرة البريدية.', false);
+                    console.error("Error saving newsletter: ", error);
+                });
+            }
+
+            // إدارة تبويبات المحتوى
+            const tabButtons = document.querySelectorAll('.tab-btn');
+            tabButtons.forEach(button => {
+                button.addEventListener('click', function() {
+                    const tabId = this.getAttribute('data-tab');
+                    
+                    // إزالة النشاط من جميع الأزرار وإضافتها للزر الحالي
+                    const parent = this.closest('.tab-buttons');
+                    if (parent) {
+                        parent.querySelectorAll('.tab-btn').forEach(btn => btn.classList.remove('active'));
+                    }
+                    this.classList.add('active');
+                    
+                    // إخفاء جميع المحتويات وإظهار المحتوى الحالي فقط
+                    const container = this.closest('.form-section') || document;
+                    container.querySelectorAll('.tab-content').forEach(content => {
+                        content.classList.remove('active');
+                    });
+                    document.getElementById(tabId).classList.add('active');
+                });
+            });
+
+            // إظهار/إخفاء الشريط الجانبي على الشاشات الصغيرة
+            const toggleSidebarBtn = document.getElementById('toggleSidebar');
+            const closeSidebarBtn = document.getElementById('closeSidebar');
+            const sidebar = document.getElementById('sidebar');
+            
+            if (toggleSidebarBtn && sidebar) {
+                toggleSidebarBtn.addEventListener('click', function() {
+                    sidebar.classList.add('active');
+                });
+            }
+            
+            if (closeSidebarBtn && sidebar) {
+                closeSidebarBtn.addEventListener('click', function() {
+                    sidebar.classList.remove('active');
+                });
+            }
+
+            // معاينة الصور عند إدخال رابط
+            const imageInputs = document.querySelectorAll('input[type="text"][id$="Image"], input[type="text"][id$="Logo"], input[type="text"][id$="Background"], input[id^="rotatingImage"], input[id="centerImage"]');
+            imageInputs.forEach(input => {
+                input.addEventListener('input', function() {
+                    const previewId = this.id + 'Preview';
+                    const preview = document.getElementById(previewId);
+                    
+                    if (this.value) {
+                        preview.innerHTML = '';
+                        const img = document.createElement('img');
+                        img.src = this.value;
+                        img.onerror = function() {
+                            this.style.display = 'none';
+                            preview.innerHTML = '<span>تعذر تحميل الصورة</span>';
+                        };
+                        preview.appendChild(img);
+                    } else {
+                        preview.innerHTML = '';
+                    }
+                });
+            });
+
+            // وظائف معالجة الإجراءات
+            function viewItem(id) {
+                const orderRef = ref(database, `serviceRequests/${id}`);
+                onValue(orderRef, (snapshot) => {
+                    const orderData = snapshot.val();
+                    
+                    if (orderData) {
+                        // تنسيق التاريخ باللغة الإنجليزية
+                        const date = new Date(orderData.timestamp);
+                        const formattedDate = date.toLocaleDateString('en-US', {
+                            year: 'numeric',
+                            month: '2-digit',
+                            day: '2-digit',
+                            hour: '2-digit',
+                            minute: '2-digit'
+                        });
+                        
+                        // ملء نافذة التفاصيل
+                        const modalBody = document.getElementById('modalBody');
+                        modalBody.innerHTML = `
+                            <div class="detail-row">
+                                <div class="detail-label">الاسم:</div>
+                                <div class="detail-value">${orderData.name}</div>
+                            </div>
+                            <div class="detail-row">
+                                <div class="detail-label">البريد الإلكتروني:</div>
+                                <div class="detail-value">${orderData.email}</div>
+                            </div>
+                            <div class="detail-row">
+                                <div class="detail-label">رقم الهاتف:</div>
+                                <div class="detail-value">${orderData.phone}</div>
+                            </div>
+                            <div class="detail-row">
+                                <div class="detail-label">الشركة:</div>
+                                <div class="detail-value">${orderData.company || 'غير محدد'}</div>
+                            </div>
+                            <div class="detail-row">
+                                <div class="detail-label">نوع الخدمة:</div>
+                                <div class="detail-value">${orderData.serviceType}</div>
+                            </div>
+                            <div class="detail-row">
+                                <div class="detail-label">الميزانية:</div>
+                                <div class="detail-value">${orderData.budget} ${orderData.currency}</div>
+                            </div>
+                            <div class="detail-row">
+                                <div class="detail-label">الإطار الزمني:</div>
+                                <div class="detail-value">${orderData.timeline}</div>
+                            </div>
+                            <div class="detail-row">
+                                <div class="detail-label">وصف المشروع:</div>
+                                <div class="detail-value">${orderData.description}</div>
+                            </div>
+                            <div class="detail-row">
+                                <div class="detail-label">تاريخ الطلب:</div>
+                                <div class="detail-value">${formattedDate}</div>
+                            </div>
+                        `;
+                        
+                        // إظهار النافذة
+                        document.getElementById('detailModal').classList.add('active');
+                        
+                        // تعيين معرف الطلب لأزرار التعديل والحذف
+                        document.getElementById('editModalBtn').setAttribute('data-id', id);
+                        document.getElementById('deleteModalBtn').setAttribute('data-id', id);
+                    }
+                });
+            }
+
+            function editItem(id) {
+                alert(`تعديل الطلب رقم: ${id}`);
+                // يمكن استبدال هذا بتنفيذ نموذج التعديل
+            }
+
+            function deleteItem(id) {
+                if (confirm(`هل أنت متأكد من حذف هذا العنصر؟`)) {
+                    // تحديد نوع العنصر المراد حذفه بناءً على الصفحة الحالية
+                    const currentSection = document.querySelector('.content-section.active').id;
+                    let refPath;
+                    
+                    if (currentSection === 'messages') {
+                        refPath = `serviceRequests/${id}`;
+                    } else if (currentSection === 'subscribers') {
+                        refPath = `newsletterSubscribers/${id}`;
+                    }
+                    
+                    if (refPath) {
+                        const itemRef = ref(database, refPath);
+                        remove(itemRef)
+                        .then(() => {
+                            showSuccessMessage('تم حذف العنصر بنجاح');
+                            
+                            // إعادة تحميل البيانات
+                            if (currentSection === 'messages') {
+                                loadOrdersData();
+                                loadDashboardData();
+                            } else if (currentSection === 'subscribers') {
+                                loadSubscribersData();
+                            }
+                        })
+                        .catch((error) => {
+                            showSuccessMessage('حدث خطأ أثناء حذف العنصر', false);
+                            console.error("Error deleting item: ", error);
+                        });
+                    }
+                }
+            }
+
+            // إغلاق نافذة التفاصيل
+            const closeModalBtn = document.getElementById('closeModal');
+            const closeModalBtn2 = document.getElementById('closeModalBtn');
+            const modalOverlay = document.getElementById('detailModal');
+            
+            if (closeModalBtn && modalOverlay) {
+                closeModalBtn.addEventListener('click', function() {
+                    modalOverlay.classList.remove('active');
+                });
+            }
+            
+            if (closeModalBtn2 && modalOverlay) {
+                closeModalBtn2.addEventListener('click', function() {
+                    modalOverlay.classList.remove('active');
+                });
+            }
+            
+            // إغلاق النافذة بالنقر خارجها
+            if (modalOverlay) {
+                modalOverlay.addEventListener('click', function(e) {
+                    if (e.target === modalOverlay) {
+                        modalOverlay.classList.remove('active');
+                    }
+                });
+            }
+
+            // تحميل البيانات الأولية للوحة التحكم
+            loadDashboardData();
+            
+            // تحميل إعدادات الموقع
+            const siteSettingsRef = ref(database, 'siteSettings/general');
+            onValue(siteSettingsRef, (snapshot) => {
+                const data = snapshot.val();
+                if (data) {
+                    if (data.siteName) {
+                        document.getElementById('siteName').value = data.siteName;
+                    }
+                    if (data.siteNameSecond) {
+                        document.getElementById('siteNameSecond').value = data.siteNameSecond;
+                    }
+                    
+                    // تحديث شعار لوحة التحكم
+                    const adminSiteLogo = document.getElementById('adminSiteLogo');
+                    if (adminSiteLogo) {
+                        adminSiteLogo.innerHTML = (data.siteName || 'Dev') + '<span>' + (data.siteNameSecond || 'Solutions') + '</span>';
+                    }
+                }
+            });
+        });
+    </script>
+</body>
+</html>
+<!-- partial -->
+  
+</body>
+</html>
